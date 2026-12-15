@@ -7,7 +7,6 @@ import win32api
 
 nonNTFS = []
 def createDrive():
-    indexNonNTFSVolumes()
     global securityCode, iniFile, batFile
     app.visible = True
     def openSelectDriveRoot():
@@ -18,8 +17,10 @@ def createDrive():
         iconFile = askopenfilename(defaultextension=".ico", title="Select Icon - Drive Flash Utility")
         print("Icon: " + iconFile)
     # PushButton(driveMaker, text="Select Drive Root", command=openSelectDriveRoot, grid=[0,0])
-    driveIndex = Combo(app, options=nonNTFS, grid=[0, 0], command=openSelectDriveRoot)
-    # User writes .ini file
+    driveSelect = TitleBox(app, "", grid=[0, 0])
+    driveIndex = Combo(driveSelect, options=nonNTFS, command=openSelectDriveRoot)
+    PushButton(driveSelect, text="Refresh", command=indexNonNTFSVolumes)
+    # User writes .inf file
     iniFileTitleBox = TitleBox(app, "autorun.inf", grid=[0, 1])
     iniFile = TextBox(iniFileTitleBox, text="[autorun]\n"
                                             "icon = autorun.ico\n"
@@ -72,6 +73,8 @@ def indexNonNTFSVolumes():
                 print(drive, vol_info[0], vol_info[4])
         except:
             print("Drive(s) found:")
+    createDrive()
+
 app = App(title="Drive Flash Utility", layout="grid", width=700, height=400)
-createDrive()
+indexNonNTFSVolumes()
 app.display()

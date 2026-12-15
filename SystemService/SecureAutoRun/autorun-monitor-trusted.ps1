@@ -1,6 +1,5 @@
 ﻿#Certificate file
 $TrustFileName = "trust"
-$StopFile = "C:\SecureAutoRun\stop.txt"
 
 # Allows external drive scaning
 $IncluedExternalDrives = $true
@@ -13,13 +12,6 @@ $seen = @{}
 Write-Host "Trusted Autorun Monitor started at $(Get-Date)"
 
 while ($True) {
-    #Check for stop signal
-    if (Test-Path $StopFile){
-        Write-Host "Stop signal recived. Shutting down..."
-        Remove-Item $StopFile -Force -ErrorAction SilentlyContinue
-        break
-    }
-
     try {
         # Build drive filter
         if ($IncludeExternalDrives) {
